@@ -1,0 +1,22 @@
+{
+  // F5 arranca el servidor local (tools/server.js) y abre el calendario en el navegador.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Abrir calendario (Chrome)",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "servidor"
+    },
+    {
+      "type": "msedge",
+      "request": "launch",
+      "name": "Abrir calendario (Edge)",
+      "url": "http://localhost:8080",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "servidor"
+    }
+  ]
+}

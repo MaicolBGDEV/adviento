@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "servidor",
+      "type": "shell",
+      "command": "node tools/server.js",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "servidor",
+        "pattern": { "regexp": "^x^" },
+        "background": { "activesBegin": true, "beginsPattern": ".", "endsPattern": "Calendario listo" }
+      }
+    }
+  ]
+}

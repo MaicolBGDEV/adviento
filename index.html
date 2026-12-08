@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Calendario de Adviento · Para ti</title>
+  <meta name="description" content="Veinticuatro puertas, veinticuatro formas de decirte te amo.">
+  <meta name="theme-color" content="#1d040b">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0243f' d='M16 28C4 19 2 12 6 8c3-3 8-2 10 2 2-4 7-5 10-2 4 4 2 11-10 20z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Fondo -->
+  <div class="bg" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+  </div>
+  <canvas id="hearts-back" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Puerta de entrada -->
+  <section class="gate" id="gate" aria-labelledby="gate-title">
+    <form class="frame" id="gate-form" autocomplete="off" novalidate>
+      <span class="corner tl">✦</span><span class="corner tr">✦</span>
+      <span class="corner bl">✦</span><span class="corner br">✦</span>
+
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="44" height="44"><path d="M16 27.5C5 19 3 12.5 6.6 8.8c2.9-2.9 7.6-2 9.4 1.9 1.8-3.9 6.5-4.8 9.4-1.9C29 12.5 27 19 16 27.5z" fill="rgba(60,0,10,.55)" stroke="rgba(255,200,200,.5)" stroke-width=".8"/></svg>
+      </div>
+
+      <p class="eyebrow">Para la dueña de mi corazón</p>
+      <h1 id="gate-title" class="script">Calendario de Adviento</h1>
+      <p class="lede">Veinticuatro puertas. Veinticuatro formas de decirte <em>te amo</em>.</p>
+
+      <div class="divider" aria-hidden="true"><span></span><b>♥</b><span></span></div>
+
+      <label class="field" for="pass">
+        <span class="field-label">Escribe nuestra fecha especial</span>
+        <input id="pass" name="pass" type="text" inputmode="numeric" placeholder="dd/mm/aa" maxlength="10" autocapitalize="off" spellcheck="false" aria-describedby="gate-msg">
+      </label>
+      <p class="gate-msg" id="gate-msg" role="status" aria-live="polite"></p>
+      <button class="btn" type="submit"><span>Abrir mi regalo</span></button>
+    </form>
+  </section>
+
+  <!-- Calendario -->
+  <main class="calendar" id="calendar" hidden>
+    <header class="head">
+      <div class="head-heart" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="38" height="38"><path d="M16 28C4 19 2 12 6 8c3-3 8-2 10 2 2-4 7-5 10-2 4 4 2 11-10 20z" fill="currentColor"/></svg>
+      </div>
+      <h2 class="script title">Calendario de Adviento</h2>
+      <p class="for">para <span id="her-name"></span></p>
+      <p class="today-line" id="today-line"></p>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+      <p class="progress-txt" id="progress-txt"></p>
+    </header>
+
+    <div class="grid" id="grid" role="list"></div>
+
+    <footer class="foot">
+      <div class="divider" aria-hidden="true"><span></span><b>♥</b><span></span></div>
+      <p id="foot-text"></p>
+    </footer>
+  </main>
+
+  <!-- Botón de música -->
+  <button class="music" id="music" type="button" aria-label="Activar o silenciar la música" aria-pressed="false" hidden>
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- Carta del día -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" aria-hidden="true">
+    <article class="letter" id="letter" tabindex="-1">
+      <button class="close" id="m-close" type="button" aria-label="Cerrar">×</button>
+      <div class="wax" aria-hidden="true"><span id="m-day">1</span></div>
+      <p class="chip" id="m-chip"></p>
+      <h3 class="script" id="m-title"></h3>
+      <div class="divider small" aria-hidden="true"><span></span><b>♥</b><span></span></div>
+      <div class="m-body" id="m-body"></div>
+      <figure class="polaroid" id="m-photo" hidden><img alt=""></figure>
+      <a class="m-link" id="m-link" target="_blank" rel="noopener" hidden></a>
+      <p class="sign script" id="m-sign"></p>
+    </article>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="hearts-front" aria-hidden="true"></canvas>
+
+  <script src="js/config.js"></script>
+  <script src="js/days.js"></script>
+  <script src="js/hearts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
