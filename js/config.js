@@ -10,9 +10,9 @@ window.CONFIG = {
   // Año del adviento (el calendario se desbloquea en diciembre de este año)
   year: 2026,
 
-  // Contraseña = 16/09/26  (guardada como hash, no en texto plano).
-  // Para cambiarla:  node tools/hash.js 160926
-  passwordHash: 4363716843861526,
+  // Contraseña = 16/08/26  (guardada como hash, no en texto plano).
+  // Para cambiarla:  node tools/hash.js 160826
+  passwordHash: 3089902522004309,
   // Pista que aparece tras 3 intentos fallidos (opcional)
   hint: "Es una fecha muy nuestra… día/mes/año ♥",
 

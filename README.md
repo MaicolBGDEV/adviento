@@ -12,7 +12,7 @@ Sitio estático (HTML/CSS/JS). Funciona en GitHub Pages sin instalar nada.
 - `js/days.js`: los 24 mensajes (tipo, título, texto, foto opcional, enlace opcional).
 - Fotos: `assets/fotos/dia-7.jpg` y `image: "assets/fotos/dia-7.jpg"` en el día.
 - Música: copia tu canción a `assets/music/cancion.mp3`. Si no existe, suena una caja musical generada.
-- Contraseña actual: `16/09/26` (guardada como hash). Cambiarla: `node tools/hash.js 160926` y pega el número en `passwordHash`.
+- Contraseña actual: `16/08/26` (guardada como hash). Cambiarla: `node tools/hash.js 160826` y pega el número en `passwordHash`.
 
 ## Notificaciones al celular (ntfy)
 1. Instala la app **ntfy** (Android/iPhone) y suscríbete a un tema largo y único.

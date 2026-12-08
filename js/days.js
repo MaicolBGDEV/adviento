@@ -8,7 +8,7 @@
    ============================================================ */
 window.DAYS = [
   { type: "carta", title: "Se abre la primera puerta",
-    text: "Hoy empieza nuestra cuenta regresiva hacia la Navidad, y quise que cada día trajera algo mío para ti.\n\nLa fecha que abrió esta página, 16/09, siempre será especial para mí. Gracias por dejarme entrar en tu vida." },
+    text: "Hoy empieza nuestra cuenta regresiva hacia la Navidad, y quise que cada día trajera algo mío para ti.\n\nLa fecha que abrió esta página, 16/08, siempre será especial para mí. Gracias por dejarme entrar en tu vida." },
 
   { type: "vale", title: "Un abrazo de los largos",
     text: "VALE POR un abrazo de esos que duran hasta que tú digas basta.\n\nSin prisa, sin celular, sin mundo alrededor. Canjeable cuando quieras, tantas veces como quieras." },

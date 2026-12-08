@@ -298,7 +298,7 @@
 
   function normalize(v) {
     let d = v.replace(/\D/g, '');
-    if (d.length === 8) d = d.slice(0, 4) + d.slice(6); // 16092026 -> 160926
+    if (d.length === 8) d = d.slice(0, 4) + d.slice(6); // 16082026 -> 160826
     return d;
   }
   input.addEventListener('input', () => {
