@@ -26,6 +26,12 @@
 
   /* ---------- modo prueba y día actual ---------- */
   const params = new URLSearchParams(location.search);
+  // Reiniciar este dispositivo:  tu-sitio/?reiniciar=prueba  (borra puertas abiertas y vuelve a pedir la fecha)
+  if (params.has('reiniciar') && C.adminHash && hash(params.get('reiniciar') || '') === C.adminHash) {
+    try { Object.keys(localStorage).filter(k => k.startsWith('adv_')).forEach(k => localStorage.removeItem(k)); } catch (e) { /* sin almacenamiento */ }
+    location.replace(location.pathname);
+    return;
+  }
   const TEST = params.get('dia') && C.adminHash && hash(params.get('clave') || '') === C.adminHash;
   const PREFIX = TEST ? 'adv_test_' : 'adv_';
   const store = {
