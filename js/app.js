@@ -110,15 +110,34 @@
     }
     function ui() { btn.classList.toggle('on', playing); btn.setAttribute('aria-pressed', String(playing)); }
 
-    async function start() {
-      if (playing) return;
-      if (C.musicFile) {
-        try {
-          if (!audio) { audio = new Audio(C.musicFile); audio.loop = true; audio.volume = C.musicVolume || .5; }
-          await audio.play(); mode = 'file'; playing = true; ui(); return;
-        } catch (e) { audio = null; }
-      }
-      playing = startSynth(); ui();
+    let fileBroken = false, starting = null, retryArmed = false;
+    function armRetry() { // el navegador bloqueó el audio: reintenta con el siguiente toque, sin cambiar de canción
+      if (retryArmed) return; retryArmed = true;
+      const go = () => { retryArmed = false; removeEventListener('pointerdown', go); removeEventListener('keydown', go); if (!playing && !store.get('muted', false)) start(); };
+      addEventListener('pointerdown', go); addEventListener('keydown', go);
+    }
+    function start() {
+      if (playing) return Promise.resolve();
+      if (starting) return starting; // evita dos arranques a la vez
+      starting = (async () => {
+        if (C.musicFile && !fileBroken) {
+          if (!audio) {
+            audio = new Audio(C.musicFile); audio.loop = true; audio.volume = C.musicVolume || .5;
+            audio.addEventListener('error', () => { // solo si el archivo de verdad no existe o no se puede leer
+              fileBroken = true; audio = null;
+              if (playing && mode === 'file') { playing = false; ui(); start(); }
+            });
+          }
+          try { await audio.play(); mode = 'file'; playing = true; ui(); }
+          catch (e) {
+            if (fileBroken) { playing = startSynth(); ui(); }
+            else armRetry(); // bloqueo temporal del navegador: seguimos con tu canción
+          }
+          return;
+        }
+        playing = startSynth(); ui();
+      })().finally(() => { starting = null; });
+      return starting;
     }
     function stop() {
       if (mode === 'file' && audio) audio.pause();
