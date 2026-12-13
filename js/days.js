@@ -44,7 +44,7 @@ window.DAYS = [
   { type: "poema", title: "Pequeño poema II",
     text: "Contigo el invierno es una excusa\npara quedarnos cerca,\npara que el frío no sea frío\nsino un motivo más para abrazarnos." },
 
-  { type: "plan", title: "TE AMO MUCHO MI AMOR",
+  { type: "plan", title: "Te amo mucho mi amor",
     text: "Plan de hoy: veros en la tarde y hacer muuchas cositas mi amor, eres la mejor mi chinita preciosa." },
 
   { type: "promesa", title: "Mi promesa número 1",
